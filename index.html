@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeMello Pizzaria Delivery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Oleo+Script&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'demello-green': '#1F7A3E',
+              'demello-red': '#D62828',
+              'demello-yellow': '#F4C542',
+              'demello-base': '#E6D6D1',
+            },
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+              display: ['Oleo Script', 'cursive'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      body {
+        background-color: #E6D6D1;
+        scroll-behavior: smooth;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "lucide-react": "https://esm.sh/lucide-react@^0.564.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-demello-red text-white shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <span class="font-display text-3xl text-demello-yellow">DeMello</span>
+            <span class="font-semibold text-lg hidden sm:block">Pizzaria Delivery</span>
+          </div>
+          
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+                <a href="#home" class="hover:text-demello-yellow transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Início</a>
+                <a href="#services" class="hover:text-demello-yellow transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Cardápio</a>
+                <a href="#gallery" class="hover:text-demello-yellow transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Galeria</a>
+                <a href="#footer" class="hover:text-demello-yellow transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium">Contato</a>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center">
+            <a href="https://wa.me/5511999999999" class="bg-demello-green hover:bg-green-700 text-white px-5 py-2 rounded-full font-bold transition-all duration-300 flex items-center gap-2 shadow-md transform hover:scale-105">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              Peça no WhatsApp
+            </a>
+          </div>
+
+          <div class="-mr-2 flex md:hidden">
+            <button id="mobile-menu-btn" class="bg-demello-red inline-flex items-center justify-center p-2 rounded-md text-white hover:text-demello-yellow focus:outline-none">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-demello-red border-t border-red-700">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#home" class="mobile-link text-white hover:text-demello-yellow block px-3 py-2 rounded-md text-base font-medium">Início</a>
+            <a href="#services" class="mobile-link text-white hover:text-demello-yellow block px-3 py-2 rounded-md text-base font-medium">Cardápio</a>
+            <a href="#gallery" class="mobile-link text-white hover:text-demello-yellow block px-3 py-2 rounded-md text-base font-medium">Galeria</a>
+            <a href="#footer" class="mobile-link text-white hover:text-demello-yellow block px-3 py-2 rounded-md text-base font-medium">Contato</a>
+            <a href="https://wa.me/5511999999999" class="w-full bg-demello-green text-white px-5 py-3 rounded-md font-bold mt-4 flex justify-center items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              Peça no WhatsApp
+            </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero -->
+        <section id="home" class="relative pt-20 h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Pizza Background" class="w-full h-full object-cover"/>
+                <div class="absolute inset-0 bg-black/60"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="animate-fade-in-up">
+                    <span class="inline-block py-1 px-3 rounded-full bg-demello-yellow text-demello-red font-bold text-sm mb-6 tracking-wide uppercase">A melhor da região</span>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight font-display">
+                        DeMello Pizzaria <br />
+                        <span class="text-demello-yellow">Peça hoje.</span> Apaixone-se para sempre.
+                    </h1>
+                    <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto">Ingredientes selecionados, massa artesanal e o sabor autêntico que você merece. Entregamos quentinho na sua porta.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#services" class="bg-demello-red hover:bg-red-700 text-white text-lg px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                            Ver Cardápio <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://wa.me/5511999999999" class="bg-transparent border-2 border-white hover:bg-white hover:text-demello-red text-white text-lg px-8 py-4 rounded-full font-bold transition-all flex items-center justify-center">
+                            Fazer Pedido
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-demello-red font-bold tracking-wider uppercase text-sm mb-2">Nosso Cardápio</h2>
+                <h3 class="text-4xl md:text-5xl font-display text-demello-green">Delícias Feitas Para Você</h3>
+                <div class="w-24 h-1 bg-demello-yellow mx-auto mt-6 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizzas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute top-4 right-4 bg-demello-yellow p-2 rounded-full text-demello-red shadow-md">
+                            <i data-lucide="pizza" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-demello-green mb-3 font-display">Pizzas Artesanais</h3>
+                        <p class="text-gray-600 mb-4">Sabores clássicos e especiais feitos com massa de longa fermentação e ingredientes frescos.</p>
+                        <button class="text-demello-red font-bold uppercase text-sm tracking-wide hover:underline">Ver opções &rarr;</button>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lanches" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute top-4 right-4 bg-demello-yellow p-2 rounded-full text-demello-red shadow-md">
+                            <i data-lucide="sandwich" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-demello-green mb-3 font-display">Lanches Gourmet</h3>
+                        <p class="text-gray-600 mb-4">Hambúrgueres suculentos e sanduíches montados na hora para matar sua fome.</p>
+                        <button class="text-demello-red font-bold uppercase text-sm tracking-wide hover:underline">Ver opções &rarr;</button>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Porções" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute top-4 right-4 bg-demello-yellow p-2 rounded-full text-demello-red shadow-md">
+                            <i data-lucide="utensils" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-demello-green mb-3 font-display">Porções e Batatas</h3>
+                        <p class="text-gray-600 mb-4">Batatas fritas crocantes com cheddar e bacon, anéis de cebola e muito mais.</p>
+                        <button class="text-demello-red font-bold uppercase text-sm tracking-wide hover:underline">Ver opções &rarr;</button>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bebidas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute top-4 right-4 bg-demello-yellow p-2 rounded-full text-demello-red shadow-md">
+                            <i data-lucide="coffee" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-demello-green mb-3 font-display">Bebidas Geladas</h3>
+                        <p class="text-gray-600 mb-4">Refrigerantes, sucos naturais e cervejas para acompanhar seu pedido.</p>
+                        <button class="text-demello-red font-bold uppercase text-sm tracking-wide hover:underline">Ver opções &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="bg-demello-green py-20 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-white opacity-5"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full bg-white opacity-5"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <div class="flex flex-col items-center text-center p-6 bg-white/10 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition duration-300">
+                        <div class="mb-4 p-3 bg-demello-red rounded-full shadow-lg text-demello-yellow">
+                            <i data-lucide="clock" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Entrega Rápida</h4>
+                        <p class="text-gray-200 text-sm">Seu pedido chega quentinho e no prazo combinado.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-6 bg-white/10 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition duration-300">
+                        <div class="mb-4 p-3 bg-demello-red rounded-full shadow-lg text-demello-yellow">
+                            <i data-lucide="star" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Qualidade Premium</h4>
+                        <p class="text-gray-200 text-sm">Ingredientes selecionados para o melhor sabor.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-6 bg-white/10 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition duration-300">
+                        <div class="mb-4 p-3 bg-demello-red rounded-full shadow-lg text-demello-yellow">
+                            <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Segurança Total</h4>
+                        <p class="text-gray-200 text-sm">Higiene rigorosa no preparo e na entrega.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-6 bg-white/10 rounded-xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition duration-300">
+                        <div class="mb-4 p-3 bg-demello-red rounded-full shadow-lg text-demello-yellow">
+                            <i data-lucide="truck" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Delivery Grátis*</h4>
+                        <p class="text-gray-200 text-sm">Consulte a área de cobertura para entrega grátis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-demello-red font-bold tracking-wider uppercase text-sm mb-2">Galeria de Fotos</h2>
+                <h3 class="text-4xl font-display text-demello-green">Momentos de Sabor</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="relative group overflow-hidden rounded-lg shadow-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">DeMello Especial</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1593560708920-63984dc36f3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">DeMello Especial</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">DeMello Especial</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">DeMello Especial</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-[#2D2D2D] text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <span class="font-display text-3xl text-demello-yellow mb-4 block">DeMello</span>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Tradição em servir a melhor pizza da cidade. Ingredientes frescos, amor em cada fatia e entrega rápida para sua família.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-demello-yellow transition"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-demello-yellow transition"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-demello-yellow transition"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">Contatos</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-gray-400">
+                            <i data-lucide="map-pin" class="text-demello-red w-5 h-5 shrink-0"></i>
+                            <span>Rua das Pizzas, 123 - Centro<br />São Paulo - SP</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i data-lucide="phone" class="text-demello-red w-5 h-5 shrink-0"></i>
+                            <span>(11) 9999-9999</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i data-lucide="mail" class="text-demello-red w-5 h-5 shrink-0"></i>
+                            <span>contato@demellopizzaria.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">Horário de Funcionamento</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Segunda - Quinta</span>
+                            <span>18:00 - 23:00</span>
+                        </li>
+                        <li class="flex justify-between text-white font-medium">
+                            <span>Sexta - Domingo</span>
+                            <span>18:00 - 01:00</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8">
+                        <a href="https://wa.me/5511999999999" class="w-full bg-demello-green hover:bg-green-700 text-white font-bold py-3 px-4 rounded transition text-center block">
+                            Pedir Agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2025 DeMello Pizzaria Delivery. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Script -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close menu when link is clicked
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
